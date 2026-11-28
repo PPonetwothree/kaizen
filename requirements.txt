@@ -1,0 +1,11 @@
+duckdb>=1.1
+pandas>=2.2
+numpy>=2.0
+langgraph>=0.2
+anthropic>=0.70
+streamlit>=1.38
+pymupdf>=1.24
+openpyxl>=3.1
+pytest>=8.0
+# Optional: better embeddings for the vector store
+# sentence-transformers>=3.0

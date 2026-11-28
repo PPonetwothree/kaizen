@@ -1,0 +1,29 @@
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[theme]
+base = "light"
+primaryColor = "#A8322A"
+backgroundColor = "#F5F2EA"
+secondaryBackgroundColor = "#ECE7DB"
+textColor = "#1E1D1B"
+linkColor = "#A8322A"
+borderColor = "#D8D1C1"
+dataframeBorderColor = "#E2DCCE"
+dataframeHeaderBackgroundColor = "#ECE7DB"
+codeBackgroundColor = "#ECE7DB"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "none"
+buttonRadius = "none"
+font = "Zen Kaku Gothic New:https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+headingFont = "Shippori Mincho:https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&display=swap"
+codeFont = "monospace"
+baseFontSize = 15
+headingFontWeights = [500, 500, 500, 500, 500, 500]
+metricValueFontWeight = 500
+chartCategoricalColors = ["#1E1D1B", "#A8322A", "#6F7F6A", "#9A8F7A"]
+
+[theme.sidebar]
+backgroundColor = "#EFEBE1"
