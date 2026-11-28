@@ -21,6 +21,12 @@ streamlit run kaizen/app/dashboard.py
 python -m pytest -q
 ```
 
+### Static site (Netlify)
+
+Netlify only serves files, so `netlify.toml` runs `python -m kaizen export` at build time: it generates the
+synthetic brand, runs the agents and the critic, and publishes read-only HTML pages with the same evidence trail.
+Asking your own question, uploads and profile edits need the Python server (the Streamlit dashboard).
+
 DuckDB allows one writer per file: stop the dashboard before running CLI commands against the same warehouse.
 
 ### Models

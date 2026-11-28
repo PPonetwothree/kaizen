@@ -11,3 +11,5 @@ data/reports/
 # local-only
 data/business_profile.json
 *.pdf
+site/
+.site-data/

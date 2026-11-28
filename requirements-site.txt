@@ -1,0 +1,7 @@
+# Dependencies for the static export only (no Streamlit, no model SDK)
+duckdb>=1.1
+pandas>=2.2
+numpy>=2.0
+langgraph>=0.2
+pymupdf>=1.24
+openpyxl>=3.1

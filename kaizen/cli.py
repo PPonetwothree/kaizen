@@ -6,6 +6,7 @@
   python -m kaizen ask "question"                      Flow A: question
   python -m kaizen alerts                              Flow C: proactive alerts
   python -m kaizen status                              data freshness, quality flags, model routing
+  python -m kaizen export [--out site]                 build the static, read-only site (for Netlify)
   python -m kaizen schedule                            run the weekly brief every Sunday 23:00 (APScheduler if installed)
 """
 from __future__ import annotations
@@ -40,6 +41,10 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("alerts")
     sub.add_parser("status")
     sub.add_parser("schedule")
+    e = sub.add_parser("export")
+    e.add_argument("--out", default="site")
+    e.add_argument("--data-dir", default=".site-data")
+    e.add_argument("--end-date", type=date.fromisoformat, default=None)
     args = p.parse_args(argv)
     settings = Settings()
 
@@ -47,6 +52,13 @@ def main(argv: list[str] | None = None) -> int:
         from .demo import init_demo
         init_demo(settings, end_date=args.end_date).close()
         print(f"Warehouse ready at {settings.db_path}")
+        return 0
+
+    if args.cmd == "export":
+        from pathlib import Path
+        from .export import export_site
+        out = export_site(Path(args.out).resolve(), Path(args.data_dir).resolve(), args.end_date)
+        print(f"Static site written to {out}")
         return 0
 
     from .demo import ensure_demo

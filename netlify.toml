@@ -1,0 +1,9 @@
+# Netlify serves static files only, so the build runs the agents once and publishes read-only HTML.
+# The interactive dashboard (live questions, uploads) needs a Python server: streamlit run kaizen/app/dashboard.py
+[build]
+  command = "pip install -r requirements-site.txt && python -m kaizen export --out site"
+  publish = "site"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
+  KAIZEN_LLM_MODE = "offline"
