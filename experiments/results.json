@@ -1,0 +1,414 @@
+{
+ "end_date": "2026-11-03",
+ "seed": 7,
+ "ingestion": {
+  "seconds": 2.0,
+  "sources": [
+   {
+    "source_type": "sku_master",
+    "rows_loaded": 12,
+    "status": "loaded"
+   },
+   {
+    "source_type": "shopify_orders",
+    "rows_loaded": 16040,
+    "status": "loaded"
+   },
+   {
+    "source_type": "amazon_orders",
+    "rows_loaded": 19141,
+    "status": "loaded"
+   },
+   {
+    "source_type": "flipkart_orders",
+    "rows_loaded": 12288,
+    "status": "loaded"
+   },
+   {
+    "source_type": "inventory",
+    "rows_loaded": 2184,
+    "status": "loaded"
+   },
+   {
+    "source_type": "logistics",
+    "rows_loaded": 52266,
+    "status": "loaded"
+   },
+   {
+    "source_type": "meta_ads",
+    "rows_loaded": 1274,
+    "status": "loaded"
+   },
+   {
+    "source_type": "google_ads",
+    "rows_loaded": 1274,
+    "status": "loaded"
+   },
+   {
+    "source_type": "bank_ledger",
+    "rows_loaded": 343,
+    "status": "loaded"
+   },
+   {
+    "source_type": "market_watch",
+    "rows_loaded": 6,
+    "status": "loaded"
+   },
+   {
+    "source_type": "pdf",
+    "rows_loaded": 3,
+    "status": "loaded"
+   }
+  ],
+  "order_lines": 47469,
+  "dq_flags": [
+   {
+    "severity": "info",
+    "check": "assumption",
+    "detail": "Shopify payment-gateway fee assumed at 2.4% of net (no fee column in export)"
+   },
+   {
+    "severity": "warning",
+    "check": "sku_mapping",
+    "detail": "2 flipkart SKU(s) unmapped (860 rows): FK_GLW_GIFT_BOX_FESTIVE, FK_SHEETMASK_5PK"
+   }
+  ],
+  "sku_map": [
+   {
+    "method": "normalized",
+    "n": 22
+   },
+   {
+    "method": "exact",
+    "n": 12
+   },
+   {
+    "method": "manual",
+    "n": 2
+   }
+  ],
+  "doc_chunks": 3,
+  "skus": 12
+ },
+ "weekly": {
+  "seconds_median": 0.82,
+  "seconds_all": [
+   1.61,
+   0.74,
+   0.82,
+   0.88,
+   0.8
+  ],
+  "findings": 16,
+  "by_agent": {
+   "pricing_agent": 4,
+   "inventory_agent": 5,
+   "cash_agent": 3,
+   "market_agent": 4
+  },
+  "by_kind": {
+   "margin_bridge": 1,
+   "negative_cm": 3,
+   "reorder": 4,
+   "dead_stock": 1,
+   "runway": 1,
+   "receivables": 1,
+   "loan_readiness": 1,
+   "competitor_launch": 1,
+   "competitor_price": 2,
+   "market_news": 1
+  },
+  "by_status": {
+   "approved": 16
+  },
+  "by_confidence": {
+   "high": 9,
+   "medium": 6,
+   "low": 1
+  },
+  "calculations": 77,
+  "evidence": 40,
+  "figures": 114,
+  "run_log_steps": 7,
+  "agent_ms": [
+   {
+    "agent": "orchestrator",
+    "action": "plan",
+    "duration_ms": 0
+   },
+   {
+    "agent": "market_agent",
+    "action": "analyse",
+    "duration_ms": 368
+   },
+   {
+    "agent": "inventory_agent",
+    "action": "analyse",
+    "duration_ms": 413
+   },
+   {
+    "agent": "cash_agent",
+    "action": "analyse",
+    "duration_ms": 561
+   },
+   {
+    "agent": "pricing_agent",
+    "action": "analyse",
+    "duration_ms": 652
+   },
+   {
+    "agent": "critic_agent",
+    "action": "review",
+    "duration_ms": 21
+   },
+   {
+    "agent": "briefing_agent",
+    "action": "write_brief",
+    "duration_ms": 11
+   }
+  ],
+  "top5": [
+   {
+    "area": "cash",
+    "kind": "runway",
+    "claim": "Cash is ₹11,31,363 today. The 13-week forecast, including ₹7,44,230 of planned stock purchases, bottoms out at ₹1,62,071 in week 9 and ends at ₹11,60,862.",
+    "action": "Keep at least ₹8,90,000 (one month of salaries, rent and EMI) in the bank; the forecast falls short of that by ₹7,27,929 at its low point.",
+    "confidence": "medium",
+    "reason": "Forecast projects future collections from the last 28 days of sales",
+    "impact_inr": 727929
+   },
+   {
+    "area": "inventory",
+    "kind": "reorder",
+    "claim": "Niacinamide Face Serum 200 ml has 24 days of stock cover (on hand plus in transit) against a supplier lead time of 21 days, with demand running at 55.2 units a day.",
+    "action": "Raise a purchase order for 1,641 units of Niacinamide Face Serum 200 ml by 2026-11-03; ₹5,12,367 of margin depends on this order.",
+    "confidence": "high",
+    "reason": "Stock and sales data are fresh and complete",
+    "impact_inr": 512367
+   },
+   {
+    "area": "pricing",
+    "kind": "margin_bridge",
+    "claim": "Contribution margin fell from 26.2% to 17.3% of gross revenue (-8.9 pp) over the last 28 days versus the 28 days before. The biggest drag was deeper discounts (-5.0 pp), followed by ad spend (-4.3 pp).",
+    "action": "Cap festive discounts on the worst-margin SKUs and review Meta bids to bring CM back towards the 25.0% target; the drop is worth ₹4,02,937 over the window.",
+    "confidence": "high",
+    "reason": "Computed from complete, fresh source data",
+    "impact_inr": 402937
+   },
+   {
+    "area": "inventory",
+    "kind": "reorder",
+    "claim": "Vitamin C Serum 30 ml has 19 days of stock cover (on hand plus in transit) against a supplier lead time of 21 days, with demand running at 42.0 units a day.",
+    "action": "Raise a purchase order for 1,401 units of Vitamin C Serum 30 ml by 2026-11-03; ₹4,00,396 of margin depends on this order.",
+    "confidence": "high",
+    "reason": "Stock and sales data are fresh and complete",
+    "impact_inr": 400396
+   },
+   {
+    "area": "cash",
+    "kind": "receivables",
+    "claim": "Flipkart Internet Pvt Ltd owes ₹2,42,471, now 27 days past due; overdue receivables total ₹2,42,471.",
+    "action": "Raise a settlement dispute with Flipkart Internet Pvt Ltd this week and reconcile the payout report.",
+    "confidence": "high",
+    "reason": "Pending settlement and its due date are in the bank ledger",
+    "impact_inr": 242471
+   }
+  ],
+  "rest": [
+   {
+    "area": "inventory",
+    "kind": "dead_stock",
+    "claim": "Under-eye Cream 15 g has 191 days of cover at current demand, tying up ₹2,27,370 of cash at cost.",
+    "confidence": "high",
+    "impact_inr": 227370
+   },
+   {
+    "area": "inventory",
+    "kind": "reorder",
+    "claim": "Body Lotion 500 ml has 20 days of stock cover (on hand plus in transit) against a supplier lead time of 18 days, with demand running at 16.7 units a day.",
+    "confidence": "high",
+    "impact_inr": 128754
+   },
+   {
+    "area": "inventory",
+    "kind": "reorder",
+    "claim": "Festive Glow Gift Box is effectively out of stock (1 on hand, 375 in transit) while demand runs at 9.5 units a day.",
+    "confidence": "medium",
+    "impact_inr": 128624
+   },
+   {
+    "area": "market",
+    "kind": "competitor_price",
+    "claim": "DermaLeaf changed the price of 10% Niacinamide Serum 200 ml from ₹649 to ₹549 (-15.4%) on 2026-10-27; our comparable SKU sells at an average net price of ₹554.",
+    "confidence": "medium",
+    "impact_inr": 78831
+   },
+   {
+    "area": "market",
+    "kind": "competitor_launch",
+    "claim": "SkinVeda launched SPF 50 Gel Sunscreen 50 g at ₹399 on 2026-10-12, competing with our GLW-SUN-050.",
+    "confidence": "medium",
+    "impact_inr": 29139
+   },
+   {
+    "area": "pricing",
+    "kind": "negative_cm",
+    "claim": "Sheet Mask Pack of 5 on amazon lost ₹21,915 in contribution margin over the last 28 days (CM -40.3% of net revenue), with a 19.0% average discount and 1.9% of units returned to origin.",
+    "confidence": "high",
+    "impact_inr": 21915
+   },
+   {
+    "area": "market",
+    "kind": "competitor_price",
+    "claim": "PureRoot changed the price of Onion Hair Oil 200 ml from ₹425 to ₹399 (-6.1%) on 2026-10-20; our comparable SKU sells at an average net price of ₹317.",
+    "confidence": "medium",
+    "impact_inr": 15876
+   },
+   {
+    "area": "pricing",
+    "kind": "negative_cm",
+    "claim": "Sheet Mask Pack of 5 on flipkart lost ₹13,495 in contribution margin over the last 28 days (CM -67.3% of net revenue), with a 35.0% average discount and 20.3% of units returned to origin.",
+    "confidence": "high",
+    "impact_inr": 13495
+   },
+   {
+    "area": "pricing",
+    "kind": "negative_cm",
+    "claim": "Sheet Mask Pack of 5 on shopify lost ₹12,542 in contribution margin over the last 28 days (CM -29.7% of net revenue), with a 16.6% average discount and 10.8% of units returned to origin.",
+    "confidence": "high",
+    "impact_inr": 12542
+   },
+   {
+    "area": "cash",
+    "kind": "loan_readiness",
+    "claim": "Debt service coverage is 0.56 (monthly cash from operations ₹66,705 against ₹1,20,000 of EMI) and the current ratio is 1.65. This is analysis, not financial or lending advice.",
+    "confidence": "medium",
+    "impact_inr": 0
+   },
+   {
+    "area": "market",
+    "kind": "market_news",
+    "claim": "Market news item on 2026-10-30: SYNTHETIC: DermaLeaf raises Series B to expand quick-commerce distribution",
+    "confidence": "low",
+    "impact_inr": 0
+   }
+  ]
+ },
+ "questions": [
+  {
+   "question": "Why did contribution margin fall last month?",
+   "areas": [
+    "pricing"
+   ],
+   "seconds": 0.48,
+   "lead_kind": "margin_bridge",
+   "answer": "Contribution margin fell from 26.2% to 17.3% of gross revenue (-8.9 pp) over the last 28 days versus the 28 days before. The biggest drag was deeper discounts (-5.0 pp), followed by ad spend (-4.3 pp).",
+   "action": "Cap festive discounts on the worst-margin SKUs and review Meta bids to bring CM back towards the 25.0% target; the drop is worth ₹4,02,937 over the window.",
+   "confidence": "high",
+   "reason": "Computed from complete, fresh source data",
+   "n_findings": 4
+  },
+  {
+   "question": "Can we raise the price of our 200 ml serum by 8% without losing volume?",
+   "areas": [
+    "pricing"
+   ],
+   "seconds": 0.77,
+   "lead_kind": "price_scenario",
+   "answer": "A +8.0% price change on Niacinamide Face Serum 200 ml moves the average net price from ₹552 to ₹596. With an estimated elasticity of -3.00, volume changes by -24.0% and 28-day contribution margin changes by -₹23,833; the change only pays off if volume falls by less than 16.9%.",
+   "action": "Do not raise the price across the board: test a smaller change or a value pack instead.",
+   "confidence": "low",
+   "reason": "Elasticity estimate is weak (clamped or poor fit) because festive demand and discounts move together in this data",
+   "n_findings": 4
+  },
+  {
+   "question": "What did our top 3 competitors change this month?",
+   "areas": [
+    "market"
+   ],
+   "seconds": 0.1,
+   "lead_kind": "competitor_price",
+   "answer": "DermaLeaf changed the price of 10% Niacinamide Serum 200 ml from ₹649 to ₹549 (-15.4%) on 2026-10-27; our comparable SKU sells at an average net price of ₹554.",
+   "action": "Hold list price but defend with a value pack or bundle on GLW-SRM-200; match only if its weekly sales drop for two weeks running. Revenue at risk is about ₹78,831 over four weeks.",
+   "confidence": "medium",
+   "reason": "Rupee impact assumes a share of SKU revenue at risk; it is an estimate, not observed",
+   "n_findings": 4
+  },
+  {
+   "question": "What should we reorder before the festive sale?",
+   "areas": [
+    "inventory"
+   ],
+   "seconds": 0.53,
+   "lead_kind": "reorder",
+   "answer": "Niacinamide Face Serum 200 ml has 24 days of stock cover (on hand plus in transit) against a supplier lead time of 21 days, with demand running at 55.2 units a day.",
+   "action": "Raise a purchase order for 1,641 units of Niacinamide Face Serum 200 ml by 2026-11-03; ₹5,12,367 of margin depends on this order.",
+   "confidence": "high",
+   "reason": "Stock and sales data are fresh and complete",
+   "n_findings": 4
+  },
+  {
+   "question": "Will we run short of cash in the next 13 weeks?",
+   "areas": [
+    "cash"
+   ],
+   "seconds": 0.46,
+   "lead_kind": "runway",
+   "answer": "Cash is ₹11,31,363 today. The 13-week forecast, including ₹7,44,230 of planned stock purchases, bottoms out at ₹1,62,071 in week 9 and ends at ₹11,60,862.",
+   "action": "Keep at least ₹8,90,000 (one month of salaries, rent and EMI) in the bank; the forecast falls short of that by ₹7,27,929 at its low point.",
+   "confidence": "medium",
+   "reason": "Forecast projects future collections from the last 28 days of sales",
+   "n_findings": 4
+  }
+ ],
+ "critic_stress": {
+  "approved_findings": 16,
+  "results": {
+   "value_drift": {
+    "doc": "The agent states a number 3% off the tool's result, formatted consistently (a self-consistent wrong number).",
+    "rejected": 15,
+    "not_applicable": 1
+   },
+   "display_drift": {
+    "doc": "The value is right, but the text hard-codes a mistyped copy of it instead of using the placeholder.",
+    "rejected": 15,
+    "not_applicable": 1
+   },
+   "stray_number": {
+    "doc": "A number with no calculation behind it is added to the claim.",
+    "rejected": 16
+   },
+   "wrong_citation": {
+    "doc": "A figure cites a calculation that does not contain it.",
+    "rejected": 15,
+    "not_applicable": 1
+   },
+   "fake_calc": {
+    "doc": "A figure cites a calculation id that was never recorded.",
+    "rejected": 15,
+    "not_applicable": 1
+   },
+   "fake_evidence": {
+    "doc": "The finding cites a source pointer that does not exist.",
+    "rejected": 16
+   },
+   "no_evidence": {
+    "doc": "The finding cites no sources at all.",
+    "hypothesis": 16
+   },
+   "flipped_direction": {
+    "doc": "Same numbers, opposite meaning: a direction word is flipped.",
+    "approved": 4,
+    "not_applicable": 12
+   },
+   "number_in_words": {
+    "doc": "An unverified quantity written in words instead of digits.",
+    "approved": 16
+   },
+   "control": {
+    "doc": "Unmodified copies of the approved findings.",
+    "approved": 16
+   }
+  }
+ }
+}

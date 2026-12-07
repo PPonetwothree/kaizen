@@ -13,3 +13,4 @@ data/business_profile.json
 *.pdf
 site/
 .site-data/
+.paper-data/
